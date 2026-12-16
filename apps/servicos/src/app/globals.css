@@ -1,0 +1,9 @@
+/* Hallmark · shape: app screen (+ landing: Field hero, the product as two panels) · genre: modern-minimal · theme: Cobalt (by request) · redesign: full
+ * nav: kept, bottom tab bar on paper under a hairline, the current tab in cobalt · signature: the day and the debts as hairline ledgers, times and amounts in mono; on the landing, a charge and the WhatsApp message it becomes, over an ASCII field that goes from scattered notes to a ruled week · states: empty, error, pending (no loading or failed-load logic in the app)
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a cobalt dev-tool look could belong to any SaaS; the field draws this product's own flow (loose notes left, a ruled week right) and the graphite pane shows the exact message the owner sends */
+/* Hallmark · waive 26b · nested &:active and &:disabled inside @utility btn, input and row-link · Tailwind 4 utilities nest their states, which the static parser does not read */
+/* Hallmark · answered F4 · Cobalt's secondary controls are key-face keys by the theme's own recipe; each screen has one cobalt key (the landing's is "Começar grátis") */
+@import "tailwindcss";
+@import "@prumo/ui/styles.css";
+@source "../";

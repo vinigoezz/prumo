@@ -1,0 +1,29 @@
+{
+  "name": "prumo",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "test:e2e": "turbo test:e2e",
+    "db:up": "docker compose up -d db",
+    "db:generate": "pnpm --filter @prumo/db generate",
+    "db:migrate": "pnpm --filter @prumo/db migrate",
+    "db:seed": "pnpm --filter @prumo/servicos seed"
+  },
+  "devDependencies": {
+    "turbo": "^2",
+    "typescript": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

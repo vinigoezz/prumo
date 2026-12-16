@@ -1,0 +1,166 @@
+/* Estilos compartilhados do Prumo: tokens do tema Cobalt (Hallmark), base e componentes.
+ * Importe depois de "tailwindcss" no globals.css de cada site. */
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@source "./";
+
+/* Painel com dois cantos chanfrados (corner-shape), raio comum como reserva */
+@utility card {
+  background: var(--color-key-face);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  @supports (corner-shape: bevel) {
+    border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+    corner-shape: bevel round bevel round;
+  }
+}
+
+@utility graphite {
+  background: var(--color-graphite);
+  color: var(--color-graphite-ink);
+  border-radius: var(--radius-card);
+  @supports (corner-shape: bevel) {
+    border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+    corner-shape: bevel round bevel round;
+  }
+}
+
+@utility ruled {
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+@utility label {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+@utility input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-input);
+  background: var(--color-key-face);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  @supports (corner-shape: bevel) {
+    border-radius: var(--cut) 3px var(--cut) 3px;
+    corner-shape: bevel round bevel round;
+  }
+  &::placeholder { color: var(--color-muted); }
+  &:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-muted); }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+
+@utility num {
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Teclas: face clara sobre uma borda inferior de 3px; sobe 1px no hover e afunda ao apertar */
+@utility btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: var(--color-key-face);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-key);
+  transition-property: transform, box-shadow, background-color;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+  &:disabled, &[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+}
+
+@utility btn-primary {
+  @apply btn;
+  background: var(--color-accent);
+  border-color: var(--color-accent-edge);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-key-accent);
+}
+
+@utility btn-secondary {
+  @apply btn;
+}
+
+@utility btn-danger {
+  @apply btn;
+  color: var(--color-error);
+}
+
+/* Bandeja afundada onde as opções são teclas; a escolhida fica apertada */
+@utility tray {
+  padding: var(--space-2xs);
+  border-radius: calc(var(--radius-input) + 4px);
+  background: var(--color-paper-3);
+  box-shadow: var(--shadow-key-press);
+}
+
+@utility key-option {
+  display: block;
+  height: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: var(--color-key-face);
+  box-shadow: var(--shadow-key);
+  transition-property: transform, box-shadow, background-color, color;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+@utility link {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--dur-micro) var(--ease-out);
+  &:hover { text-decoration-color: var(--color-accent); }
+}
+
+/* Status: texto com um ícone, nunca um chip cheio */
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@utility row-link {
+  transition: background-color var(--dur-micro) var(--ease-out);
+  &:hover { background: var(--color-paper-2); }
+  &:active { background: var(--color-paper-3); }
+}
+
+details > summary::-webkit-details-marker { display: none; }
+
+/* Chão do campo ASCII: grade de pontos na célula 8×16 (aparece sem script) */
+@utility field-ground {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(var(--color-glyph-1) 1px, transparent 1.2px);
+  background-size: var(--cell-w) var(--cell-h);
+}

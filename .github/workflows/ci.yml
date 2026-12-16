@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: prumo
+          POSTGRES_PASSWORD: prumo
+          POSTGRES_DB: prumo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U prumo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgres://prumo:prumo@localhost:5432/prumo
+      AUTH_SECRET: segredo-so-para-o-ci-1234567890
+      TURBO_TELEMETRY_DISABLED: 1
+      NEXT_TELEMETRY_DISABLED: 1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Tipos
+        run: pnpm typecheck
+
+      - name: Testes de regra (Vitest)
+        run: pnpm test
+
+      - name: Banco (migrations + demo)
+        run: |
+          pnpm db:migrate
+          pnpm db:seed
+
+      - name: Build
+        run: pnpm build
+
+      - name: Navegador do Playwright
+        run: pnpm --filter @prumo/servicos exec playwright install --with-deps chromium
+
+      - name: Testes de ponta a ponta (Playwright)
+        run: pnpm --filter @prumo/servicos test:e2e
+
+      - name: Relatório do Playwright (se falhar)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/servicos/playwright-report
+          retention-days: 7

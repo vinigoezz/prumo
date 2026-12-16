@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "anthropic.claude-code",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "yoavbls.pretty-ts-errors",
+    "usernamehw.errorlens",
+    "ms-ossdata.vscode-pgsql",
+    "ms-playwright.playwright",
+    "vitest.explorer",
+    "eamodio.gitlens"
+  ]
+}
