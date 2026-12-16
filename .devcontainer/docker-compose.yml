@@ -1,0 +1,22 @@
+# Ambiente do Codespaces: o app e o Postgres dividem a mesma rede,
+# então o banco responde em localhost:5432, igual ao .env.example.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prumo
+      POSTGRES_PASSWORD: prumo
+      POSTGRES_DB: prumo
+    volumes:
+      - prumo-db:/var/lib/postgresql/data
+
+volumes:
+  prumo-db:

@@ -5,6 +5,8 @@ Público: donos de negócio que não gostam de sistema. Linguagem simples, tudo 
 
 Plano completo (sprints, regras, arquitetura): https://claude.ai/artifact/VGNVtnjuUmndqdkfnJ4Loj
 
+Repositório: https://github.com/vinigoezz/prumo. Ambiente principal: GitHub Codespaces (`.devcontainer/`), com Postgres em localhost:5432.
+
 Idioma: código em inglês (nomes de variáveis, funções, tabelas); textos da interface, comentários e commits em português do Brasil.
 
 ## Estrutura

@@ -5,6 +5,18 @@ Agenda, clientes e cobrança para pequenos negócios: um núcleo único e um sit
 - Plano do produto (sprints, regras RN-…, arquitetura): https://claude.ai/artifact/VGNVtnjuUmndqdkfnJ4Loj
 - Contexto para o Claude Code: [CLAUDE.md](./CLAUDE.md)
 
+## Abrir no GitHub Codespaces (recomendado)
+
+[![Abrir no GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/vinigoezz/prumo)
+
+O codespace já sobe com Node, pnpm, Postgres, a extensão do Claude Code e o banco com a empresa demo. Quando terminar de criar:
+
+```bash
+pnpm dev        # abra a porta 3000 na aba "Ports" (demo@prumo.app / demo123)
+```
+
+Para economizar a cota gratuita, pare o codespace quando terminar (github.com/codespaces → Stop).
+
 ## Primeira vez no Windows (jeito rápido)
 
 No terminal do VS Code, dentro da pasta do projeto:
